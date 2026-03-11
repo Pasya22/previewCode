@@ -1,0 +1,26 @@
+image: node:18
+before_script:
+  - apt-get update && apt-get install -y nodejs npm
+  - npm install --force
+
+stages:
+  - install
+  - test
+
+install:
+  stage: install
+  script:
+    - npm install --force
+
+test:
+  stage: test
+  script:
+    - npm run test
+    - echo "test passed"
+  artifacts:
+    paths:
+      - coverage
+    untracked: false
+    when: on_success
+    access: all
+    expire_in: '30 days'
